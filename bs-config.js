@@ -1,4 +1,4 @@
-var proxyMiddleware = require('http-proxy-middleware');
+var proxyMiddleware = require('http-proxy-middleware').createProxyMiddleware;
 
 module.exports = {
   port: 3000,
@@ -12,7 +12,7 @@ module.exports = {
     middleware: {
       1: proxyMiddleware('/api', {
         target: 'http://localhost:5001',
-      changeOrigin: true   // for vhosted sites, changes host header to match to target's host
+        changeOrigin: true   // for vhosted sites, changes host header to match to target's host
       })
     }
   }

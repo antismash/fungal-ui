@@ -8,6 +8,6 @@ gulp.task('html', function() {
     .pipe(gulp.dest('dist/'));
 });
 
-gulp.task('html:watch', ['html'], function() {
-  return gulp.watch(sources, ['html']);
+gulp.task('html:watch', function() {
+  return gulp.watch(sources, gulp.series('html'));
 });

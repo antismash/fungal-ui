@@ -2,6 +2,6 @@
 var gulp = require('gulp');
 var lite = require('lite-server');
 
-gulp.task('server', ['build', 'watch'], function(done) {
+gulp.task('serve', function(done) {
   lite.server({}, done);
 });

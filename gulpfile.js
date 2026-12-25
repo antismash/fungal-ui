@@ -8,7 +8,9 @@ fs.readdirSync(__dirname + '/gulp').forEach(function (module) {
   }
 })
 
-gulp.task('build', ['vendor', 'js', 'html', 'less', 'css', 'static', 'favicon']);
-gulp.task('watch', ['html:watch', 'js:watch', 'less:watch']);
+gulp.task('build', gulp.parallel('vendor', 'js', 'html', 'less', 'css', 'static', 'favicon'));
 
-gulp.task('default', ['server']);
+var watchers = gulp.parallel('html:watch', 'js:watch', 'less:watch');
+gulp.task('watch', gulp.series(gulp.parallel('html', 'js', 'less'), watchers));
+gulp.task('server', gulp.series('build', gulp.parallel(watchers, 'serve')));
+gulp.task('default', gulp.series('server'));

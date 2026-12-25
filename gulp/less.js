@@ -13,6 +13,6 @@ gulp.task('less', function() {
     .pipe(gulp.dest('dist/'));
 });
 
-gulp.task('less:watch', ['less'], function() {
-  return gulp.watch(sources, ['less']);
+gulp.task('less:watch', function() {
+  return gulp.watch(sources, gulp.series('less'));
 });
