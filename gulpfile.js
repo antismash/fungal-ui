@@ -11,4 +11,4 @@ fs.readdirSync(__dirname + '/gulp').forEach(function (module) {
 gulp.task('build', ['vendor', 'js', 'html', 'less', 'css', 'static', 'favicon']);
 gulp.task('watch', ['html:watch', 'js:watch', 'less:watch']);
 
-gulp.task('default', ['server', 'test:watch']);
+gulp.task('default', ['server']);
