@@ -1,7 +1,7 @@
 'use strict';
 var gulp = require('gulp');
-var lite = require('lite-server');
+var browserSync = require('browser-sync').create();
 
 gulp.task('serve', function(done) {
-  lite.server({}, done);
+  browserSync.init(require('../bs-config'), done);
 });

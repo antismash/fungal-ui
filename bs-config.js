@@ -9,11 +9,11 @@ module.exports = {
     routes: {
       '/upload': '../testenv/upload'
     },
-    middleware: {
-      1: proxyMiddleware('/api', {
+    middleware: [
+      proxyMiddleware('/api', {
         target: 'http://localhost:5001',
         changeOrigin: true   // for vhosted sites, changes host header to match to target's host
       })
-    }
+    ]
   }
 };

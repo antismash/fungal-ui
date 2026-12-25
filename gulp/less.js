@@ -1,15 +1,12 @@
 'use strict';
 var gulp = require('gulp');
 var less = require('gulp-less');
-var sourcemaps = require('gulp-sourcemaps');
 
 var sources = 'app/**/*.less';
 
 gulp.task('less', function() {
   return gulp.src(sources)
-    .pipe(sourcemaps.init())
-    .pipe(less())
-    .pipe(sourcemaps.write())
+    .pipe(less({ sourceMap: { sourceMapFileInline: true, outputSourceFiles: true } }))
     .pipe(gulp.dest('dist/'));
 });
 

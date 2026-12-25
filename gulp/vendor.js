@@ -1,7 +1,6 @@
 'use strict';
 var gulp = require('gulp');
 var uglify = require('gulp-uglify');
-var sourcemaps = require('gulp-sourcemaps');
 
 var compress_sources = [
   'vendor/angular-bootstrap-toggle-switch/angular-toggle-switch.js',
@@ -18,15 +17,13 @@ var copy_sources = [
 ];
 
 gulp.task('vendor:compress', function () {
-  return gulp.src(compress_sources)
-    .pipe(sourcemaps.init())
+  return gulp.src(compress_sources, { sourcemaps: true })
     .pipe(uglify())
-    .pipe(sourcemaps.write())
-    .pipe(gulp.dest('dist/vendor/'));
+    .pipe(gulp.dest('dist/vendor/', { sourcemaps: true }));
 });
 
 gulp.task('vendor:copy', function () {
-  return gulp.src(copy_sources)
+  return gulp.src(copy_sources, { encoding: false })
     .pipe(gulp.dest('dist/vendor/'));
 });
 
